@@ -1,0 +1,6 @@
+{
+  "name": "Grupo Summa - Capacitación Bariloche 2026",
+  "description": "Plataforma premium e interactiva de presentación slide-by-slide y centro de capacitación comercial sobre turismo en Bariloche para equipos de ventas.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

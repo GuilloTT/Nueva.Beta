@@ -1,0 +1,158 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;500;600;700;800;900&family=Raleway:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Bebas Neue", system-ui, sans-serif;
+  --color-bg-deep: #161617;
+  --color-bg-card: #222224;
+  --color-brand-fuchsia: #ff076f;
+  --color-brand-gray: #666665;
+  --color-brand-ice: #ffffff;
+  --color-text-main: #f5f5f7;
+  --color-text-muted: #a1a1a6;
+}
+
+/* Custom Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #161617;
+}
+::-webkit-scrollbar-thumb {
+  background: #222224;
+  border: 2px solid #666665;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #ff076f;
+}
+
+/* Base Body settings */
+body {
+  background-color: #161617;
+  color: #f5f5f7;
+  font-family: var(--font-sans);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+/* Glassmorphism utility */
+.glass {
+  background: rgba(34, 34, 36, 0.75);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 7, 111, 0.15);
+}
+
+.glass-premium {
+  background: linear-gradient(135deg, rgba(34, 34, 36, 0.9) 0%, rgba(22, 22, 23, 0.95) 100%);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 7, 111, 0.35);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+}
+
+.glow-ice {
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.4), 0 0 20px rgba(255, 7, 111, 0.2);
+}
+
+.glow-fuchsia {
+  text-shadow: 0 0 10px rgba(255, 7, 111, 0.6), 0 0 20px rgba(255, 7, 111, 0.3);
+}
+
+.border-glow-ice {
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.border-glow-fuchsia {
+  box-shadow: 0 0 15px rgba(255, 7, 111, 0.25);
+  border-color: rgba(255, 7, 111, 0.5);
+}
+
+/* Falling snow keyframes */
+@keyframes snowfall {
+  0% {
+    transform: translateY(-10vh) translateX(0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.8;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateY(110vh) translateX(50px) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  background: white;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* A4 Print Layout optimization for PDF Export */
+@media print {
+  body {
+    background: white !important;
+    color: black !important;
+    font-size: 11pt !important;
+    overflow: visible !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-page {
+    page-break-after: always !important;
+    background: white !important;
+    color: black !important;
+    padding: 2cm !important;
+    border: none !important;
+    box-shadow: none !important;
+    display: block !important;
+    height: auto !important;
+    width: 21cm !important; /* A4 width */
+    max-width: 100% !important;
+    margin: 0 auto !important;
+  }
+
+  /* Force light backgrounds for readability in printed pdf */
+  .glass, .glass-premium, body, .print-dark-card {
+    background: #f4f6f8 !important;
+    color: #1a202c !important;
+    border: 1px solid #cbd5e0 !important;
+    text-shadow: none !important;
+    box-shadow: none !important;
+  }
+
+  p, span, li, td, th {
+    color: #2d3748 !important;
+  }
+
+  h1, h2, h3, h4 {
+    color: #1a202c !important;
+    text-shadow: none !important;
+  }
+
+  img {
+    max-height: 250px !important;
+    object-fit: cover !important;
+    border-radius: 4px !important;
+  }
+}
+
